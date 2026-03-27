@@ -12,6 +12,7 @@ local isInBoosting     = false
 local trackerActive    = true
 local trackerThread    = nil
 local deliveryBlip     = nil
+local isNUIOpen        = false
 
 -- ==========================================
 --  INICIALIZACAO DO FRAMEWORK
@@ -575,6 +576,7 @@ end)
 -- ==========================================
 
 AddEventHandler('rahe-boosting:client:openShop', function()
+    if isNUIOpen then return end
     TriggerServerCallback('rahe-boosting:server:getShopStock', function(stock)
         SendNUIMessage({
             action = 'openShop',
@@ -582,6 +584,7 @@ AddEventHandler('rahe-boosting:client:openShop', function()
             stock = stock,
         })
         SetNuiFocus(true, true)
+        isNUIOpen = true
     end)
 end)
 
@@ -596,7 +599,27 @@ end)
 
 RegisterNUICallback('closeUI', function(_, cb)
     SetNuiFocus(false, false)
+    isNUIOpen = false
     cb({ ok = true })
+end)
+
+-- ==========================================
+--  ESC KEY HANDLER (fallback robusto)
+-- ==========================================
+
+CreateThread(function()
+    while true do
+        Wait(0)
+        if isNUIOpen then
+            if IsControlJustReleased(0, 200) or IsDisabledControlJustReleased(0, 200) then -- ESC
+                SetNuiFocus(false, false)
+                isNUIOpen = false
+                SendNUIMessage({ action = 'forceClose' })
+            end
+        else
+            Wait(200)
+        end
+    end
 end)
 
 RegisterNUICallback('openHistory', function(_, cb)
@@ -639,6 +662,7 @@ RegisterCommand('boostcancel', function()
 end, false)
 
 RegisterCommand('booststats', function()
+    if isNUIOpen then return end
     TriggerServerCallback('rahe-boosting:server:getStats', function(stats)
         if stats then
             SendNUIMessage({
@@ -647,6 +671,7 @@ RegisterCommand('booststats', function()
                 ranks = Config.Ranks,
             })
             SetNuiFocus(true, true)
+            isNUIOpen = true
         end
     end)
 end, false)
@@ -656,8 +681,10 @@ end, false)
 -- ==========================================
 
 RegisterCommand('boosttablet', function()
+    if isNUIOpen then return end
     SendNUIMessage({ action = 'openTablet' })
     SetNuiFocus(true, true)
+    isNUIOpen = true
 end, false)
 
 -- ==========================================

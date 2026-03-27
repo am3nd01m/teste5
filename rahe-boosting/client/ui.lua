@@ -62,6 +62,7 @@ AddEventHandler('rahe-boosting:client:showDeliveryMenu', function(classData)
         options = options,
     })
     SetNuiFocus(true, true)
+    isNUIOpen = true
 end)
 
 -- ==========================================

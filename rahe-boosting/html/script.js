@@ -82,6 +82,11 @@ window.addEventListener('message', function (e) {
         case 'toggleMiniHUD':
             toggleMiniHUD();
             break;
+
+        case 'forceClose':
+            document.getElementById('tablet').classList.add('hidden');
+            document.getElementById('simple-menu').classList.add('hidden');
+            break;
     }
 });
 
