@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAHE Boosting</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ======================== TABLET PRINCIPAL ======================== -->
+<div id="tablet" class="hidden">
+    <div class="tablet-container">
+
+        <!-- Header -->
+        <div class="tablet-header">
+            <div class="header-left">
+                <i class="fas fa-car-side"></i>
+                <span class="brand">RAHE BOOST</span>
+            </div>
+            <div class="header-tabs">
+                <button class="tab-btn active" data-tab="dashboard">
+                    <i class="fas fa-gauge-high"></i> Dashboard
+                </button>
+                <button class="tab-btn" data-tab="history">
+                    <i class="fas fa-clock-rotate-left"></i> Historico
+                </button>
+                <button class="tab-btn" data-tab="leaderboard">
+                    <i class="fas fa-trophy"></i> Top 15
+                </button>
+                <button class="tab-btn" data-tab="shop">
+                    <i class="fas fa-store"></i> Loja
+                </button>
+            </div>
+            <button class="close-btn" id="closeTablet">
+                <i class="fas fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- === TAB: DASHBOARD === -->
+        <div class="tab-content active" id="tab-dashboard">
+            <div class="dashboard-grid">
+                <!-- Perfil -->
+                <div class="card profile-card">
+                    <div class="card-icon"><i class="fas fa-user-secret"></i></div>
+                    <div class="profile-info">
+                        <div class="rank-badge" id="dash-rank">Novato</div>
+                        <div class="rep-bar-container">
+                            <div class="rep-bar" id="dash-rep-bar"></div>
+                        </div>
+                        <div class="rep-text">
+                            <span id="dash-rep">0</span> REP
+                            <span class="next-rank"> / <span id="dash-next-rep">100</span></span>
+                        </div>
+                        <div class="next-rank-label">Proximo: <span id="dash-next-rank">Aprendiz</span></div>
+                    </div>
+                </div>
+
+                <!-- Stats rapidas -->
+                <div class="card stat-card">
+                    <div class="stat-item">
+                        <i class="fas fa-car"></i>
+                        <div>
+                            <div class="stat-value" id="dash-total-boosts">0</div>
+                            <div class="stat-label">Carros Boostados</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div>
+                            <div class="stat-value" id="dash-total-cash">$0</div>
+                            <div class="stat-label">Total Ganho</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <div class="stat-value" id="dash-best-reward">$0</div>
+                            <div class="stat-label">Melhor Contrato</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classes disponiveis -->
+                <div class="card classes-card">
+                    <h3><i class="fas fa-list"></i> Classes Disponiveis</h3>
+                    <div class="classes-list" id="dash-classes"></div>
+                </div>
+
+                <!-- Ranks -->
+                <div class="card ranks-card">
+                    <h3><i class="fas fa-medal"></i> Sistema de Ranks</h3>
+                    <div class="ranks-list" id="dash-ranks"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === TAB: HISTORICO === -->
+        <div class="tab-content hidden" id="tab-history">
+            <div class="history-header">
+                <h2><i class="fas fa-clock-rotate-left"></i> Historico de Boosts</h2>
+                <div class="history-filter">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="sell">Vendas</button>
+                    <button class="filter-btn" data-filter="scrap">Desmantelados</button>
+                </div>
+            </div>
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Veiculo</th>
+                            <th>Classe</th>
+                            <th>Acao</th>
+                            <th>Recompensa</th>
+                            <th>REP</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody"></tbody>
+                </table>
+                <div class="empty-state hidden" id="history-empty">
+                    <i class="fas fa-car-crash"></i>
+                    <p>Sem historico de boosts ainda.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- === TAB: LEADERBOARD === -->
+        <div class="tab-content hidden" id="tab-leaderboard">
+            <div class="leaderboard-header">
+                <h2><i class="fas fa-trophy"></i> Top 15 Boosters</h2>
+            </div>
+            <div class="leaderboard-list" id="leaderboard-list"></div>
+        </div>
+
+        <!-- === TAB: LOJA === -->
+        <div class="tab-content hidden" id="tab-shop">
+            <div class="shop-header">
+                <h2><i class="fas fa-store"></i> Boost Shop</h2>
+                <div class="shop-currency">
+                    <i class="fas fa-coins"></i>
+                    <span id="shop-currency-label">Moeda: Dinheiro</span>
+                </div>
+            </div>
+            <div class="shop-grid" id="shop-grid"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ======================== MENU SIMPLES (entrega/opcoes) ======================== -->
+<div id="simple-menu" class="hidden">
+    <div class="menu-container">
+        <div class="menu-title" id="menu-title">Menu</div>
+        <div class="menu-options" id="menu-options"></div>
+    </div>
+</div>
+
+<!-- ======================== BOOST HUD ======================== -->
+<div id="boost-hud" class="hidden">
+    <div class="hud-container">
+        <div class="hud-icon"><i class="fas fa-car-burst"></i></div>
+        <div class="hud-info">
+            <div class="hud-vehicle" id="hud-vehicle">---</div>
+            <div class="hud-status" id="hud-status">
+                <span class="tracker-dot" id="tracker-dot"></span>
+                <span id="tracker-label">Tracker Ativo</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ======================== LEVEL UP ======================== -->
+<div id="levelup-overlay" class="hidden">
+    <div class="levelup-container">
+        <div class="levelup-icon"><i class="fas fa-star"></i></div>
+        <div class="levelup-title">NOVO RANK!</div>
+        <div class="levelup-rank" id="levelup-rank-name">Expert</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

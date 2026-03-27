@@ -1,0 +1,21 @@
+{
+    "no_contract":       "Nao tens contrato ativo!",
+    "need_phone":        "Precisas de um Boost Phone!",
+    "need_lockpick":     "Precisas de um lockpick!",
+    "need_jammer":       "Precisas de um Signal Jammer!",
+    "need_vin":          "Precisas de um VIN Scratcher!",
+    "lockpick_success":  "Lockpick bem sucedido!",
+    "lockpick_fail":     "Lockpick falhou!",
+    "hack_success":      "Tracker removido!",
+    "hack_fail":         "Jammer destruido! Tracker ativo.",
+    "vin_done":          "VIN raspado!",
+    "deliver_vehicle":   "Vai ao Chop Shop!",
+    "sold":              "Veiculo vendido!",
+    "scrapped":          "Veiculo desmontado!",
+    "rep_gain":          "+%d REP",
+    "level_up":          "Novo rank: %s!",
+    "timeout":           "Tempo esgotado! Perdeste reputacao.",
+    "cancel":            "Contrato cancelado.",
+    "police_alert":      "Veiculo boosted detetado!",
+    "need_rep":          "Precisas de %d REP para esta classe!"
+}
