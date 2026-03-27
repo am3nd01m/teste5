@@ -84,8 +84,18 @@ window.addEventListener('message', function (e) {
             break;
 
         case 'forceClose':
-            document.getElementById('tablet').classList.add('hidden');
-            document.getElementById('simple-menu').classList.add('hidden');
+            forceCloseAll();
+            break;
+
+        case 'openTabletFull':
+            currentStats = data.stats;
+            currentHistory = data.history || [];
+            currentLeaderboard = data.leaderboard || [];
+            if (data.ranks) updateRanksFromServer(data.ranks);
+            openTablet('dashboard');
+            renderDashboard();
+            renderHistory(currentHistory, 'all');
+            renderLeaderboard(currentLeaderboard);
             break;
     }
 });
@@ -97,30 +107,21 @@ window.addEventListener('message', function (e) {
 function openTablet(defaultTab) {
     document.getElementById('tablet').classList.remove('hidden');
     switchTab(defaultTab || 'dashboard');
-
-    // Solicitar dados se estiver no dashboard
-    if (!defaultTab || defaultTab === 'dashboard') {
-        fetchCallback('openHistory', {});
-        fetchCallback('openLeaderboard', {});
-    }
 }
 
 function closeTablet() {
+    forceCloseAll();
+}
+
+function forceCloseAll() {
     document.getElementById('tablet').classList.add('hidden');
-    fetchCallback('closeUI', {});
+    document.getElementById('simple-menu').classList.add('hidden');
 }
 
 // Tabs
 document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         switchTab(btn.dataset.tab);
-
-        // Carregar dados ao mudar de tab
-        if (btn.dataset.tab === 'history' && currentHistory.length === 0) {
-            fetchCallback('openHistory', {});
-        } else if (btn.dataset.tab === 'leaderboard' && currentLeaderboard.length === 0) {
-            fetchCallback('openLeaderboard', {});
-        }
     });
 });
 
@@ -137,18 +138,7 @@ function switchTab(tabName) {
 
 document.getElementById('closeTablet').addEventListener('click', closeTablet);
 
-// ESC para fechar
-document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-        if (!document.getElementById('tablet').classList.contains('hidden')) {
-            closeTablet();
-        }
-        if (!document.getElementById('simple-menu').classList.contains('hidden')) {
-            document.getElementById('simple-menu').classList.add('hidden');
-            fetchCallback('closeUI', {});
-        }
-    }
-});
+// ESC e X sao tratados pelo Lua (ESC handler + RegisterKeyMapping)
 
 // ==========================================
 //  DASHBOARD
@@ -367,16 +357,13 @@ function renderShop(items, stock) {
 }
 
 function buyItem(itemName) {
-    fetchCallback('buyItem', { item: itemName, quantity: 1 });
-    // Atualizar stock visualmente
-    setTimeout(() => {
-        if (currentShopData) {
-            if (currentShopData.stock[itemName] > 0) {
-                currentShopData.stock[itemName]--;
-                renderShop(currentShopData.items, currentShopData.stock);
-            }
+    // NUI callback nao funciona - compra via comando /boostbuy
+    if (currentShopData) {
+        if (currentShopData.stock[itemName] > 0) {
+            currentShopData.stock[itemName]--;
+            renderShop(currentShopData.items, currentShopData.stock);
         }
-    }, 300);
+    }
 }
 
 // ==========================================
@@ -399,11 +386,8 @@ function openSimpleMenu(title, options) {
         if (opt.txt) btn.title = opt.txt;
 
         btn.addEventListener('click', () => {
-            if (opt.params && opt.params.event) {
-                fetchCallback('menuOption', opt.params);
-            }
             menu.classList.add('hidden');
-            fetchCallback('closeUI', {});
+            // NUI callback nao funciona - entrega via comando /boostentregar
         });
         optionsEl.appendChild(btn);
     });
@@ -477,15 +461,4 @@ function escapeHTML(str) {
         .replace(/"/g, '&quot;');
 }
 
-function fetchCallback(name, data) {
-    fetch(`https://${GetParentResourceName()}/${name}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-        body: JSON.stringify(data),
-    }).catch(() => {});
-}
-
-// Compatibilidade - GetParentResourceName pode nao existir em preview
-function GetParentResourceName() {
-    return window.resourceName || 'rahe-boosting';
-}
+// fetchCallback removido - RegisterNUICallback nao funciona neste servidor

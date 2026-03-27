@@ -2,12 +2,10 @@ fx_version 'cerulean'
 game 'gta5'
 
 name 'rahe-boosting'
-description 'Sistema de Boosting de Veiculos - Inspirado no RAHE Boosting'
-version '1.0.0'
-author 'RAHE Development'
+description 'Sistema de Boosting de Veiculos - QBOX'
+version '2.0.0'
 
 shared_scripts {
-    '@ox_lib/init.lua', -- opcional, remove se nao usar ox_lib
     'config.lua',
 }
 
@@ -29,7 +27,6 @@ files {
     'html/index.html',
     'html/style.css',
     'html/script.js',
-    'html/img/*.png',
     'locales/*.json',
 }
 

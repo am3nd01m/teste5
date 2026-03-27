@@ -168,29 +168,17 @@ end
 -- ==========================================
 
 function GetPlayerNameByIdentifier(identifier)
-    -- Tentar encontrar jogador online
-    if Config.Framework == 'QBCore' then
-        local players = QBCore.Functions.GetQBPlayers()
-        for _, player in pairs(players) do
-            if player.PlayerData.citizenid == identifier then
-                return player.PlayerData.charinfo and
-                    (player.PlayerData.charinfo.firstname .. ' ' .. player.PlayerData.charinfo.lastname)
-                    or player.PlayerData.name
-            end
-        end
-    else
-        local eplayers = ESX.GetPlayers()
-        for _, pid in ipairs(eplayers) do
-            local player = ESX.GetPlayerFromId(pid)
-            if player and player.identifier == identifier then
-                return player.getName and player.getName() or GetPlayerName(pid)
-            end
+    local players = exports.qbx_core:GetQBPlayers()
+    for _, player in pairs(players) do
+        if player.PlayerData.citizenid == identifier then
+            return player.PlayerData.charinfo and
+                (player.PlayerData.charinfo.firstname .. ' ' .. player.PlayerData.charinfo.lastname)
+                or player.PlayerData.name
         end
     end
 
-    -- Consultar DB
     local result = MySQL.scalar.await(
-        'SELECT name FROM users WHERE identifier = ? LIMIT 1',
+        'SELECT name FROM players WHERE citizenid = ? LIMIT 1',
         { identifier }
     )
     return result
